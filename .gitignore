@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.local
+.env*.local
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+.vercel
+.env*
+
+# Private notes (submission draft contains personal details)
+SUBMISSION.md
+TODO-FEEDBACK.md
+QUANTS_BRIEF.md
+DESIGN.md
+NEAR_AI_USAGE.md
+SECURITY.md
+design-refs/
+PROGRESS.md

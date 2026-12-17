@@ -1,0 +1,133 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+
+/* Quants palette (DESIGN.md). Flat, solid colours. */
+:root {
+  --night: #0f2a1d;      /* landing, login, sidebar */
+  --deep: #02060e;       /* intro */
+  --forest: #375534;
+  --sage: #6b9071;
+  --mist: #aec3b0;
+  --cream: #e3eed4;
+  --paper: #faf6f0;
+  --signal: #2ee59d;     /* long / positive / main buttons */
+  --brand: #007d10;
+  --lime: #c5e8a0;       /* chips, active */
+  --coral: #e5604d;      /* short / down / warnings */
+  --ink: #0b1410;
+  --ink-2: #33433a;      /* secondary text on light: still solid and readable */
+  --line: #dfe5da;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-deep: var(--deep);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-mist: var(--mist);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-brand: var(--brand);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-num);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-ui), system-ui, sans-serif; }
+@layer components {
+/* App canvas: soft grey-green so white cards float (reference dashboards). */
+.canvas { background: #edf1ea; }
+/* Dark hero panel (reference phone screens): deep forest with solid lime accents. */
+.hero-dark {
+  background: #0b2016;
+  color: var(--cream);
+  border-radius: 28px;
+  border: 1px solid rgba(174, 195, 176, 0.14);
+  box-shadow: 0 1px 0 rgba(227, 238, 212, 0.06) inset, 0 30px 60px -28px rgba(2, 6, 14, 0.75);
+}
+.tile-lime { background: #c9f26b; color: #0b1410; border-radius: 22px; }
+.pill-tab { height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.pill-tab[aria-selected="true"], .pill-tab.on { background: var(--night); color: var(--cream); }
+.pill-tab:not(.on):not([aria-selected="true"]) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+}
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.display { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.02em; }
+
+@layer components {
+/* Floating surfaces: solid cards, subtle border, layered soft shadow. */
+.card {
+  background: #fff;
+  border: 1px solid rgba(15, 42, 29, 0.06);
+  border-radius: 26px;
+  box-shadow:
+    0 1px 1px rgba(15, 42, 29, 0.04),
+    0 4px 8px -2px rgba(15, 42, 29, 0.06),
+    0 18px 36px -14px rgba(15, 42, 29, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+a.card:hover, .card.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 2px rgba(15, 42, 29, 0.05), 0 10px 16px -4px rgba(15, 42, 29, 0.08), 0 28px 48px -16px rgba(15, 42, 29, 0.3);
+}
+/* Dark floating panel (landing). Subtle frosted glass is allowed only on the landing hero (DESIGN.md). */
+.panel-dark {
+  background: #123222;
+  border: 1px solid rgba(174, 195, 176, 0.18);
+  border-radius: 24px;
+  box-shadow: 0 1px 0 rgba(227, 238, 212, 0.06) inset, 0 30px 60px -24px rgba(0, 0, 0, 0.65);
+}
+.glass {
+  background: rgba(227, 238, 212, 0.07);
+  border: 1px solid rgba(227, 238, 212, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 15px;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+/* Raised (3D) buttons: solid colour + a darker solid edge underneath; presses down on tap. */
+.btn { position: relative; transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease; }
+.btn:active { transform: translateY(3px); }
+.btn-primary { background: var(--signal); color: var(--ink); box-shadow: 0 4px 0 #18a56d, 0 10px 18px -10px rgba(4, 86, 58, 0.55); }
+.btn-primary:hover { background: #3cf0a8; }
+.btn-primary:active { box-shadow: 0 1px 0 #18a56d; }
+.btn-dark { background: var(--night); color: var(--cream); box-shadow: 0 4px 0 #050f0a, 0 10px 18px -10px rgba(2, 6, 14, 0.7); }
+.btn-dark:hover { background: #163a29; }
+.btn-dark:active { box-shadow: 0 1px 0 #050f0a; }
+.btn-lime { background: #c9f26b; color: var(--ink); box-shadow: 0 4px 0 #8fb63a, 0 10px 18px -10px rgba(90, 120, 20, 0.6); }
+.btn-lime:active { box-shadow: 0 1px 0 #8fb63a; }
+.btn-light { background: #fff; color: var(--ink); box-shadow: 0 4px 0 #cfd8cb, 0 10px 18px -10px rgba(15, 42, 29, 0.35); }
+.btn-light:active { box-shadow: 0 1px 0 #cfd8cb; }
+.btn-ghost { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+.btn:disabled { opacity: 0.6; transform: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.chip-long { background: #d6f9ea; color: #04563a; }
+.chip-short { background: #fbe1dc; color: #8f2a1b; }
+.chip-flat { background: #e9eee6; color: var(--ink-2); }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.input {
+  width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: #fff; color: var(--ink); font-size: 16px;
+}
+.input:focus { outline: none; border-color: var(--forest); }
+}
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Scroll reveal (respects reduced motion). */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
